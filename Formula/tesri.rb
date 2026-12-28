@@ -1,9 +1,9 @@
 class Tesri < Formula
   desc "Check permissions and verify authorization policies locally"
   homepage "https://tesri.dev/"
-  url "https://github.com/rigeldev/homebrew-tap/releases/download/tesri-v0.2.0/tesri-0.2.0-macos-arm64.tar.gz"
-  version "0.2.0"
-  sha256 "63b8f6e0942b84cb2a79bbef6fa669444ac12485aba4dc9f3a84c53dd831b613"
+  url "https://github.com/rigeldev/homebrew-tap/releases/download/tesri-v0.3.1/tesri-0.3.1-macos-arm64.tar.gz"
+  version "0.3.1"
+  sha256 "eb2856831f7f65ebf63adffb28a733eb44413f9820996d0dc3da79ac01c29a28"
   license "Elastic-2.0"
 
   depends_on arch: :arm64
@@ -17,6 +17,7 @@ class Tesri < Formula
   test do
     assert_equal "tesri #{version}", shell_output("#{bin}/tesri --version").strip
     assert_match "tesri verify", shell_output("#{bin}/tesri --help 2>&1")
+    assert_match "tesri push", shell_output("#{bin}/tesri push --help")
     ENV["TESRI_DIR"] = testpath/"state"
     system bin/"tesri", "init", "demo"
     system bin/"tesri", "verify", "demo", "--min-coverage", "100"

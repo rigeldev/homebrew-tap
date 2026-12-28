@@ -12,9 +12,13 @@ brew install rigeldev/tap/tesri
 ```sh
 tesri --version
 tesri --help
+tesri push --help
+tesri pull --help
 tesri init demo
 tesri verify demo --min-coverage 100
 brew test rigeldev/tap/tesri
 ```
+
+Try the [visual playground](https://playground.tesri.dev/) or [sync projects with GitHub and GitLab](https://tesri.dev/docs/playground/).
 
 Use `brew upgrade rigeldev/tap/tesri` to upgrade or `brew uninstall rigeldev/tap/tesri` to remove the CLI.
