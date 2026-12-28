@@ -12,6 +12,8 @@ brew install rigeldev/tap/tesri
 ```sh
 tesri --version
 tesri --help
+tesri init demo
+tesri verify demo --min-coverage 100
 brew test rigeldev/tap/tesri
 ```
 
